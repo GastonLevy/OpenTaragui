@@ -1,0 +1,20 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: open_taragui_mysql
+    restart: unless-stopped
+
+    environment:
+      MYSQL_DATABASE: open_taragui
+      MYSQL_USER: open_taragui
+      MYSQL_PASSWORD: open_taragui_password
+      MYSQL_ROOT_PASSWORD: root_password
+
+    ports:
+      - "3306:3306"
+
+    volumes:
+      - open_taragui_mysql_data:/var/lib/mysql
+
+volumes:
+  open_taragui_mysql_data:
