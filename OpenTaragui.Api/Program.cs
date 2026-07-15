@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using OpenTaragui.Api.Data;
 using OpenTaragui.Api.Services.Auth;
+using OpenTaragui.Api.Services.Mikro;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,6 +24,7 @@ builder.Services.AddDbContext<OpenTaraguiContext>(options =>
 builder.Services.AddScoped<TokenService>();
 builder.Services.AddScoped<CookieService>();
 builder.Services.AddScoped<AuthSessionService>();
+builder.Services.AddScoped<MikrotikValidationService>();
 
 var app = builder.Build();
 
