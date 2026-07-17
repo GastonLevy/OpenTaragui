@@ -4,6 +4,7 @@ using OpenTaragui.Api.Data;
 using OpenTaragui.Api.DTOs.Mikrotik;
 using OpenTaragui.Api.Models;
 using OpenTaragui.Api.Services.Mikro;
+using OpenTaragui.Api.Services.Security;
 
 namespace OpenTaragui.Api.Controllers
 {
@@ -13,12 +14,15 @@ namespace OpenTaragui.Api.Controllers
     {
         private readonly OpenTaraguiContext _context;
         private readonly MikrotikValidationService _mikrotikValidation;
+        private readonly MikrotikPasswordEncryptionService _mikrotikPasswordEncryption;
 
         public MikrotikController(OpenTaraguiContext context,
-                                  MikrotikValidationService mikrotikValidation)
+                                  MikrotikValidationService mikrotikValidation,
+                                  MikrotikPasswordEncryptionService mikrotikPasswordEncryption)
         {
             _context = context;
             _mikrotikValidation = mikrotikValidation;
+            _mikrotikPasswordEncryption = mikrotikPasswordEncryption;
         }
 
         [HttpGet("{id}")]
@@ -107,12 +111,14 @@ namespace OpenTaragui.Api.Controllers
                 return Conflict(message);
             }
 
+            string encryptedPassword = _mikrotikPasswordEncryption.Encrypt(request.Password);
+
             Mikrotik mikrotik = new Mikrotik()
             {
                 Name = request.Name,
                 ManagementIp = request.ManagementIp,
                 Username = request.Username,
-                Password = request.Password,
+                Password = encryptedPassword,
                 ApiPort = request.ApiPort,
                 IsActive = request.IsActive,
                 CreatedAt = DateTime.UtcNow
@@ -185,7 +191,8 @@ namespace OpenTaragui.Api.Controllers
             mikrotik.Username = request.Username;
             if (request.Password != null)
             {
-                mikrotik.Password = request.Password;
+                string encryptedPassword = _mikrotikPasswordEncryption.Encrypt(request.Password);
+                mikrotik.Password = encryptedPassword;
             }
             if (request.ApiPort != null)
             {
