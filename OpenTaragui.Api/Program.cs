@@ -22,11 +22,22 @@ builder.Services.AddDbContext<OpenTaraguiContext>(options =>
     options.UseMySQL(connectionString)
 );
 
+builder.Services.AddDataProtection();
+
 builder.Services.AddScoped<TokenService>();
 builder.Services.AddScoped<CookieService>();
 builder.Services.AddScoped<AuthSessionService>();
 builder.Services.AddScoped<MikrotikValidationService>();
 builder.Services.AddScoped<MikrotikPasswordEncryptionService>();
+
+builder.Services
+    .AddHttpClient<MikrotikApiClient>()
+    .ConfigurePrimaryHttpMessageHandler(() =>
+        new HttpClientHandler
+        {
+            CheckCertificateRevocationList = false
+        }
+    );
 
 var app = builder.Build();
 
