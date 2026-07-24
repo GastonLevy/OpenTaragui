@@ -16,10 +16,10 @@ namespace OpenTaragui.Api.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.9")
+                .HasAnnotation("ProductVersion", "10.0.7")
                 .HasAnnotation("Relational:MaxIdentifierLength", 64);
 
-            modelBuilder.Entity("OpenTaragui.Api.Models.Mikrotik", b =>
+            modelBuilder.Entity("OpenTaragui.Api.Models.MikrotikDevice", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -70,6 +70,60 @@ namespace OpenTaragui.Api.Migrations
                     b.ToTable("Mikrotiks");
                 });
 
+            modelBuilder.Entity("OpenTaragui.Api.Models.MikrotikInterface", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<string>("Comment")
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsDisabled")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("IsPhysical")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("MacAddress")
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<int>("MikrotikId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("RemoteId")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MikrotikId", "MacAddress")
+                        .IsUnique();
+
+                    b.HasIndex("MikrotikId", "Name")
+                        .IsUnique();
+
+                    b.HasIndex("MikrotikId", "RemoteId")
+                        .IsUnique();
+
+                    b.ToTable("Interfaces");
+                });
+
             modelBuilder.Entity("OpenTaragui.Api.Models.User", b =>
                 {
                     b.Property<int>("Id")
@@ -93,6 +147,17 @@ namespace OpenTaragui.Api.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("OpenTaragui.Api.Models.MikrotikInterface", b =>
+                {
+                    b.HasOne("OpenTaragui.Api.Models.MikrotikDevice", "Mikrotik")
+                        .WithMany()
+                        .HasForeignKey("MikrotikId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Mikrotik");
                 });
 #pragma warning restore 612, 618
         }

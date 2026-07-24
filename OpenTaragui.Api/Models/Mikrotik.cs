@@ -1,6 +1,6 @@
 ﻿namespace OpenTaragui.Api.Models
 {
-    public class Mikrotik
+    public class MikrotikDevice
     {
         public int Id { get; set; }
         public string Name { get; set; } = string.Empty;

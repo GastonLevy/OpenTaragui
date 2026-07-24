@@ -28,7 +28,7 @@ namespace OpenTaragui.Api.Controllers
         [HttpGet("{id}")]
         public async Task<IActionResult> GetOneMikrotik([FromRoute] int id)
         {
-            Mikrotik? mikrotik = await _context.Mikrotiks.FirstOrDefaultAsync(x => x.Id == id);
+            MikrotikDevice? mikrotik = await _context.Mikrotiks.FirstOrDefaultAsync(x => x.Id == id);
 
             if (mikrotik == null)
             {
@@ -113,7 +113,7 @@ namespace OpenTaragui.Api.Controllers
 
             string encryptedPassword = _mikrotikPasswordEncryption.Encrypt(request.Password);
 
-            Mikrotik mikrotik = new Mikrotik()
+            MikrotikDevice mikrotik = new MikrotikDevice()
             {
                 Name = request.Name,
                 ManagementIp = request.ManagementIp,
@@ -136,7 +136,7 @@ namespace OpenTaragui.Api.Controllers
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteMikrotik([FromRoute] int id)
         {
-            Mikrotik? mikrotik = await _context.Mikrotiks.FirstOrDefaultAsync(x => x.Id == id);
+            MikrotikDevice? mikrotik = await _context.Mikrotiks.FirstOrDefaultAsync(x => x.Id == id);
 
             if (mikrotik == null)
             {
@@ -153,7 +153,7 @@ namespace OpenTaragui.Api.Controllers
         [HttpPut("{id}")]
         public async Task<IActionResult> PutMikrotik([FromRoute] int id, [FromBody] MikrotikPutRequest request)
         {
-            Mikrotik? mikrotik = await _context.Mikrotiks.FirstOrDefaultAsync(x => x.Id == id);
+            MikrotikDevice? mikrotik = await _context.Mikrotiks.FirstOrDefaultAsync(x => x.Id == id);
 
             if (mikrotik == null)
             {

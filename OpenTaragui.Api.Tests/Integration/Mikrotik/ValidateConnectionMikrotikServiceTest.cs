@@ -5,7 +5,7 @@ using OpenTaragui.Api.Data;
 using OpenTaragui.Api.DTOs.Mikrotik;
 using OpenTaragui.Api.Services.Mikro;
 using OpenTaragui.Api.Tests.Infrastructure;
-using MikrotikModel = OpenTaragui.Api.Models.Mikrotik;
+using MikrotikModel = OpenTaragui.Api.Models.MikrotikDevice;
 
 namespace OpenTaragui.Api.Tests.Integration.Mikrotik
 {

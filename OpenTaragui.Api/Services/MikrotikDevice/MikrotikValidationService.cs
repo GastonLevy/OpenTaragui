@@ -15,7 +15,7 @@ namespace OpenTaragui.Api.Services.Mikro
 
         public async Task<bool> IsNameAvailable(string name)
         {
-            Mikrotik? mikrotik = await _context.Mikrotiks.FirstOrDefaultAsync(x => x.Name == name);
+            MikrotikDevice? mikrotik = await _context.Mikrotiks.FirstOrDefaultAsync(x => x.Name == name);
 
             if (mikrotik == null)
             {
@@ -26,7 +26,7 @@ namespace OpenTaragui.Api.Services.Mikro
 
         public async Task<bool> IsManagementIpAvailable(string managementIp)
         {
-            Mikrotik? mikrotik = await _context.Mikrotiks.FirstOrDefaultAsync(x => x.ManagementIp == managementIp);
+            MikrotikDevice? mikrotik = await _context.Mikrotiks.FirstOrDefaultAsync(x => x.ManagementIp == managementIp);
 
             if (mikrotik == null)
             {
