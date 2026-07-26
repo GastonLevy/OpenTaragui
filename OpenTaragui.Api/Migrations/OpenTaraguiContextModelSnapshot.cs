@@ -19,6 +19,40 @@ namespace OpenTaragui.Api.Migrations
                 .HasAnnotation("ProductVersion", "10.0.7")
                 .HasAnnotation("Relational:MaxIdentifierLength", 64);
 
+            modelBuilder.Entity("OpenTaragui.Api.Models.MikrotikBridgePort", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<int>("BridgeId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("InterfaceId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsDisabled")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("RemoteId")
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BridgeId");
+
+                    b.HasIndex("InterfaceId")
+                        .IsUnique();
+
+                    b.ToTable("MikrotikBridgePorts");
+                });
+
             modelBuilder.Entity("OpenTaragui.Api.Models.MikrotikDevice", b =>
                 {
                     b.Property<int>("Id")
@@ -147,6 +181,25 @@ namespace OpenTaragui.Api.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("OpenTaragui.Api.Models.MikrotikBridgePort", b =>
+                {
+                    b.HasOne("OpenTaragui.Api.Models.MikrotikInterface", "Bridge")
+                        .WithMany()
+                        .HasForeignKey("BridgeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("OpenTaragui.Api.Models.MikrotikInterface", "Interface")
+                        .WithMany()
+                        .HasForeignKey("InterfaceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Bridge");
+
+                    b.Navigation("Interface");
                 });
 
             modelBuilder.Entity("OpenTaragui.Api.Models.MikrotikInterface", b =>

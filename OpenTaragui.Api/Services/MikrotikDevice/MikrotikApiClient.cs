@@ -108,6 +108,33 @@ namespace OpenTaragui.Api.Services.Mikro
             return await ReadResponseAsync<TResponse>(response);
         }
 
+        public async Task DeleteAsync(
+            MikrotikDevice mikrotik,
+            string endpoint
+        )
+        {
+            using HttpRequestMessage request =
+                CreateHttpRequest(
+                    mikrotik,
+                    HttpMethod.Delete,
+                    endpoint
+                );
+
+            using HttpResponseMessage response =
+                await _client.SendAsync(request);
+
+            string content =
+                await response.Content.ReadAsStringAsync();
+
+            if (!response.IsSuccessStatusCode)
+            {
+                throw new HttpRequestException(
+                    $"MikroTik returned status " +
+                    $"{(int)response.StatusCode}: {content}"
+                );
+            }
+        }
+
         public async Task<List<MikrotikInterfaceApiResponse>>
             GetInterfacesAsync(
                 MikrotikDevice mikrotik
