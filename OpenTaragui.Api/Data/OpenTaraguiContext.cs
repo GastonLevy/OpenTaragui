@@ -10,6 +10,7 @@ namespace OpenTaragui.Api.Data
         public DbSet<User> Users { get; set; } = null!;
         public DbSet<MikrotikDevice> Mikrotiks { get; set; } = null!;
         public DbSet<MikrotikInterface> Interfaces { get; set; } = null!;
+        public DbSet<MikrotikBridgePort> MikrotikBridgePorts { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -42,6 +43,10 @@ namespace OpenTaragui.Api.Data
 
             modelBuilder.Entity<MikrotikInterface>()
                 .HasIndex(x => new { x.MikrotikId, x.RemoteId })
+                .IsUnique();
+
+            modelBuilder.Entity<MikrotikBridgePort>()
+                .HasIndex(x => x.InterfaceId)
                 .IsUnique();
         }
     }

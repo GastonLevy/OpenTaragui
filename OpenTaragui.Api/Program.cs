@@ -37,6 +37,8 @@ builder.Services.AddScoped<
 builder.Services.AddScoped<MikrotikInterfaceService>();
 builder.Services.AddScoped<MikrotikPasswordEncryptionService>();
 builder.Services.AddScoped<MikrotikInterfaceSyncService>();
+builder.Services.AddScoped<MikrotikVirtualBridgeCreator>();
+builder.Services.AddScoped<MikrotikBridgeManager>();
 
 builder.Services
     .AddHttpClient<MikrotikApiClient>()
