@@ -14,12 +14,15 @@ namespace OpenTaragui.Api.Controllers
     {
         private readonly OpenTaraguiContext _context;
         private readonly AuthSessionService _authSession;
+        private readonly CookieService _cookieService;
 
         public AuthController(OpenTaraguiContext context,
-                              AuthSessionService authSession)
+                              AuthSessionService authSession,
+                              CookieService cookieService)
         {
             _context = context;
             _authSession = authSession;
+            _cookieService = cookieService;
         }
 
         [HttpPost("login")]
@@ -47,7 +50,10 @@ namespace OpenTaragui.Api.Controllers
 
             await _authSession.CreateSessionAsync(user, Response);
 
-            return Ok("Logged In!");
+            return Ok(new
+            {
+                message = "Logged in successfully"
+            });
         }
 
         [HttpPost("register")]
@@ -120,22 +126,26 @@ namespace OpenTaragui.Api.Controllers
         {
             string? refreshToken = Request.Cookies["refresh_token"];
 
-            if (refreshToken == null)
+            if (refreshToken != null)
             {
-                return Unauthorized();
+                User? user = await _context.Users
+                    .FirstOrDefaultAsync(x => x.RefreshToken == refreshToken);
+
+                if (user != null)
+                {
+                    user.RefreshToken = null;
+                    user.RefreshTokenExpiresAt = null;
+
+                    await _context.SaveChangesAsync();
+                }
             }
 
-            User? user = await _context.Users.FirstOrDefaultAsync(x => x.RefreshToken == refreshToken);
+            _cookieService.DeleteAuthCookies(Response);
 
-            if (user == null)
+            return Ok(new
             {
-                return Unauthorized();
-            }
-
-            user.RefreshToken = null;
-            user.RefreshTokenExpiresAt = null;
-            await _context.SaveChangesAsync();
-            return Ok();
+                message = "Logged out successfully"
+            });
         }
     }
 }
