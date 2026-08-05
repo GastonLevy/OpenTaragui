@@ -3,8 +3,9 @@ using OpenTaragui.Api.Data;
 using OpenTaragui.Api.DTOs.MikrotikInterface;
 using OpenTaragui.Api.Services.Auth;
 using OpenTaragui.Api.Services.Mikro;
-using OpenTaragui.Api.Services.Mikro.Interfaces;
 using OpenTaragui.Api.Services.MikrotikInterface;
+using OpenTaragui.Api.Services.MikrotikInterface.Bridge;
+using OpenTaragui.Api.Services.MikrotikInterface.Vlan;
 using OpenTaragui.Api.Services.Security;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -39,6 +40,10 @@ builder.Services.AddScoped<MikrotikPasswordEncryptionService>();
 builder.Services.AddScoped<MikrotikInterfaceSyncService>();
 builder.Services.AddScoped<MikrotikVirtualBridgeCreator>();
 builder.Services.AddScoped<MikrotikBridgeManager>();
+builder.Services.AddScoped<MikrotikBridgeComparison>();
+builder.Services.AddScoped<MikrotikBridgeSynchronization>();
+builder.Services.AddScoped<MikrotikBridgeRemoval>();
+builder.Services.AddScoped<MikrotikBridgeDelete>();
 
 builder.Services
     .AddHttpClient<MikrotikApiClient>()

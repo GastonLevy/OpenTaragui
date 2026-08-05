@@ -52,6 +52,36 @@ namespace OpenTaragui.Api.Services.Mikro
             }
         }
 
+        public async Task<TResponse> GetAsync<TResponse>(
+            MikrotikDevice mikrotik,
+            string endpoint
+        )
+        {
+            using HttpRequestMessage request =
+                CreateHttpRequest(
+                    mikrotik,
+                    HttpMethod.Get,
+                    endpoint
+                );
+
+            using HttpResponseMessage response =
+                await _client.SendAsync(request);
+
+            response.EnsureSuccessStatusCode();
+
+            TResponse? result =
+                await response.Content.ReadFromJsonAsync<TResponse>();
+
+            if (result == null)
+            {
+                throw new InvalidOperationException(
+                    "El MikroTik devolvió una respuesta vacía."
+                );
+            }
+
+            return result;
+        }
+
         public async Task<TResponse> PostAsync<TRequest, TResponse>(
             MikrotikDevice mikrotik,
             string endpoint,

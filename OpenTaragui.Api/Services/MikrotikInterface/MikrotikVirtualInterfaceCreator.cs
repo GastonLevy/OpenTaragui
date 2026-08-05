@@ -1,7 +1,7 @@
 ﻿using OpenTaragui.Api.DTOs.MikrotikInterface;
 using OpenTaragui.Api.Models;
 
-namespace OpenTaragui.Api.Services.Mikro.Interfaces
+namespace OpenTaragui.Api.Services.MikrotikInterface
 {
     public abstract class MikrotikVirtualInterfaceCreator<TRequest>
     {

@@ -1,4 +1,4 @@
-﻿namespace OpenTaragui.Api.DTOs.Bridge
+﻿namespace OpenTaragui.Api.DTOs.MikrotikInterface.Bridge
 {
     public class BridgeCreateResponse
     {

@@ -1,12 +1,12 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using OpenTaragui.Api.Data;
-using OpenTaragui.Api.DTOs.Bridge;
+using OpenTaragui.Api.DTOs.MikrotikInterface.Bridge;
 using OpenTaragui.Api.DTOs.MikrotikInterface;
 using OpenTaragui.Api.Enums;
 using OpenTaragui.Api.Models;
 using OpenTaragui.Api.Services.Mikro;
 
-namespace OpenTaragui.Api.Services.MikrotikInterface
+namespace OpenTaragui.Api.Services.MikrotikInterface.Bridge
 {
     public class MikrotikVirtualBridgeCreator
     {

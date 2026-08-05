@@ -1,9 +1,8 @@
-﻿using OpenTaragui.Api.Services.Mikro.Interfaces;
-using OpenTaragui.Api.DTOs.MikrotikInterface;
+﻿using OpenTaragui.Api.DTOs.MikrotikInterface;
 using OpenTaragui.Api.Services.Mikro;
 using OpenTaragui.Api.Models;
 
-namespace OpenTaragui.Api.Services.MikrotikInterface
+namespace OpenTaragui.Api.Services.MikrotikInterface.Vlan
 {
     public class MikrotikVlanInterfaceCreator
         : MikrotikVirtualInterfaceCreator<MikrotikCreateVlanRequest>

@@ -2,7 +2,6 @@
 using OpenTaragui.Api.DTOs.MikrotikInterface;
 using OpenTaragui.Api.Models;
 using OpenTaragui.Api.Services.Mikro;
-using OpenTaragui.Api.Services.Mikro.Interfaces;
 
 namespace OpenTaragui.Api.Services.MikrotikInterface
 {

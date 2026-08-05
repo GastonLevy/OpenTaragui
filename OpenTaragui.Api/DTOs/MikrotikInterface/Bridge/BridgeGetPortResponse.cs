@@ -1,9 +1,12 @@
 ﻿using System.Text.Json.Serialization;
 
-namespace OpenTaragui.Api.DTOs.MikrotikInterface
+namespace OpenTaragui.Api.DTOs.MikrotikInterface.Bridge
 {
-    public class CreateBridgePortRequest
+    public class BridgeGetPortResponse
     {
+        [JsonPropertyName(".id")]
+        public string RemoteId { get; set; } = string.Empty;
+
         [JsonPropertyName("bridge")]
         public string Bridge { get; set; } = string.Empty;
 
@@ -11,6 +14,6 @@ namespace OpenTaragui.Api.DTOs.MikrotikInterface
         public string Interface { get; set; } = string.Empty;
 
         [JsonPropertyName("disabled")]
-        public string Disabled { get; set; } = "no";
+        public string? Disabled { get; set; }
     }
 }

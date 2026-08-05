@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using OpenTaragui.Api.DTOs.Bridge;
+using OpenTaragui.Api.DTOs.MikrotikInterface.Bridge;
 using OpenTaragui.Api.Models;
-using OpenTaragui.Api.Services.MikrotikInterface;
+using OpenTaragui.Api.Services.MikrotikInterface.Bridge;
 
 namespace OpenTaragui.Api.Controllers
 {

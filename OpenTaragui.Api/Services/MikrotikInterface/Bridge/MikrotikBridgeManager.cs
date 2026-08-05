@@ -3,9 +3,9 @@ using OpenTaragui.Api.Data;
 using OpenTaragui.Api.Enums;
 using OpenTaragui.Api.Models;
 using OpenTaragui.Api.Services.Mikro;
-using OpenTaragui.Api.DTOs.MikrotikInterface;
+using OpenTaragui.Api.DTOs.MikrotikInterface.Bridge;
 
-namespace OpenTaragui.Api.Services.MikrotikInterface
+namespace OpenTaragui.Api.Services.MikrotikInterface.Bridge
 {
     public class MikrotikBridgeManager
     {
