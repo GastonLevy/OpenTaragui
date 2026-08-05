@@ -1,6 +1,5 @@
 ﻿using OpenTaragui.Api.DTOs.MikrotikInterface;
 using OpenTaragui.Api.Models;
-using OpenTaragui.Api.Services.Mikro.Interfaces;
 using OpenTaragui.Api.Services.MikrotikInterface;
 
 namespace OpenTaragui.Api.Tests.Unit.MikrotikInterface

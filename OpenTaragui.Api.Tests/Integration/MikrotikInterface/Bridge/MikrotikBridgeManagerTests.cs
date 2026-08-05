@@ -4,10 +4,10 @@ using OpenTaragui.Api.Data;
 using OpenTaragui.Api.Enums;
 using OpenTaragui.Api.Models;
 using OpenTaragui.Api.Services.Mikro;
-using OpenTaragui.Api.Services.MikrotikInterface;
+using OpenTaragui.Api.Services.MikrotikInterface.Bridge;
 using OpenTaragui.Api.Tests.Infrastructure;
 
-namespace OpenTaragui.Api.Tests.Integration.MikrotikInterface
+namespace OpenTaragui.Api.Tests.Integration.MikrotikInterface.Bridge
 {
     public class MikrotikBridgeManagerTests
         : IClassFixture<OpenTaraguiWebApplicationFactory>
@@ -49,7 +49,7 @@ namespace OpenTaragui.Api.Tests.Integration.MikrotikInterface
                         scope.ServiceProvider
                     );
 
-            OpenTaragui.Api.Models.MikrotikInterface
+            Models.MikrotikInterface
                 physicalInterface =
                     await CreatePhysicalInterfaceAsync(
                         context,
@@ -60,7 +60,7 @@ namespace OpenTaragui.Api.Tests.Integration.MikrotikInterface
             string bridgeName =
                 $"bridge-port-{Guid.NewGuid():N}"[..30];
 
-            OpenTaragui.Api.Models.MikrotikInterface? bridge =
+            Models.MikrotikInterface? bridge =
                 null;
 
             MikrotikBridgePort? bridgePort =
@@ -189,7 +189,7 @@ namespace OpenTaragui.Api.Tests.Integration.MikrotikInterface
                         scope.ServiceProvider
                     );
 
-            OpenTaragui.Api.Models.MikrotikInterface
+            Models.MikrotikInterface
                 interfaceEntity =
                     await CreatePhysicalInterfaceAsync(
                         context,
@@ -244,7 +244,7 @@ namespace OpenTaragui.Api.Tests.Integration.MikrotikInterface
                         scope.ServiceProvider
                     );
 
-            OpenTaragui.Api.Models.MikrotikInterface bridge =
+            Models.MikrotikInterface bridge =
                 await CreateDatabaseBridgeAsync(
                     context,
                     mikrotik.Id
@@ -297,7 +297,7 @@ namespace OpenTaragui.Api.Tests.Integration.MikrotikInterface
                         scope.ServiceProvider
                     );
 
-            OpenTaragui.Api.Models.MikrotikInterface
+            Models.MikrotikInterface
                 destinationInterface =
                     await CreatePhysicalInterfaceAsync(
                         context,
@@ -305,7 +305,7 @@ namespace OpenTaragui.Api.Tests.Integration.MikrotikInterface
                         "ether1"
                     );
 
-            OpenTaragui.Api.Models.MikrotikInterface
+            Models.MikrotikInterface
                 sourceInterface =
                     await CreatePhysicalInterfaceAsync(
                         context,
@@ -360,7 +360,7 @@ namespace OpenTaragui.Api.Tests.Integration.MikrotikInterface
                         scope.ServiceProvider
                     );
 
-            OpenTaragui.Api.Models.MikrotikInterface
+            Models.MikrotikInterface
                 interfaceEntity =
                     await CreatePhysicalInterfaceAsync(
                         context,
@@ -368,14 +368,14 @@ namespace OpenTaragui.Api.Tests.Integration.MikrotikInterface
                         "ether1"
                     );
 
-            OpenTaragui.Api.Models.MikrotikInterface
+            Models.MikrotikInterface
                 firstBridge =
                     await CreateDatabaseBridgeAsync(
                         context,
                         mikrotik.Id
                     );
 
-            OpenTaragui.Api.Models.MikrotikInterface
+            Models.MikrotikInterface
                 secondBridge =
                     await CreateDatabaseBridgeAsync(
                         context,
@@ -459,16 +459,16 @@ namespace OpenTaragui.Api.Tests.Integration.MikrotikInterface
         }
 
         private static async Task<
-            OpenTaragui.Api.Models.MikrotikInterface
+            Models.MikrotikInterface
         > CreatePhysicalInterfaceAsync(
             OpenTaraguiContext context,
             int mikrotikId,
             string name
         )
         {
-            OpenTaragui.Api.Models.MikrotikInterface
+            Models.MikrotikInterface
                 physicalInterface =
-                    new OpenTaragui.Api.Models.MikrotikInterface
+                    new Models.MikrotikInterface
                     {
                         RemoteId =
                             $"test-{Guid.NewGuid():N}",
@@ -508,14 +508,14 @@ namespace OpenTaragui.Api.Tests.Integration.MikrotikInterface
         }
 
         private static async Task<
-            OpenTaragui.Api.Models.MikrotikInterface
+            Models.MikrotikInterface
         > CreateDatabaseBridgeAsync(
             OpenTaraguiContext context,
             int mikrotikId
         )
         {
-            OpenTaragui.Api.Models.MikrotikInterface bridge =
-                new OpenTaragui.Api.Models.MikrotikInterface
+            Models.MikrotikInterface bridge =
+                new Models.MikrotikInterface
                 {
                     RemoteId =
                         $"test-{Guid.NewGuid():N}",

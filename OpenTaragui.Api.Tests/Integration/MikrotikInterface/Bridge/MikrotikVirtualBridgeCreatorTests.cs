@@ -4,10 +4,10 @@ using OpenTaragui.Api.Data;
 using OpenTaragui.Api.Enums;
 using OpenTaragui.Api.Models;
 using OpenTaragui.Api.Services.Mikro;
-using OpenTaragui.Api.Services.MikrotikInterface;
+using OpenTaragui.Api.Services.MikrotikInterface.Bridge;
 using OpenTaragui.Api.Tests.Infrastructure;
 
-namespace OpenTaragui.Api.Tests.Integration.MikrotikInterface
+namespace OpenTaragui.Api.Tests.Integration.MikrotikInterface.Bridge
 {
     public class MikrotikVirtualBridgeCreatorTests
         : IClassFixture<OpenTaraguiWebApplicationFactory>
@@ -48,7 +48,7 @@ namespace OpenTaragui.Api.Tests.Integration.MikrotikInterface
             string bridgeName =
                 $"bridge-test-{Guid.NewGuid():N}"[..30];
 
-            OpenTaragui.Api.Models.MikrotikInterface?
+            Models.MikrotikInterface?
                 createdBridge = null;
 
             try
@@ -100,7 +100,7 @@ namespace OpenTaragui.Api.Tests.Integration.MikrotikInterface
                     createdBridge.Comment
                 );
 
-                OpenTaragui.Api.Models.MikrotikInterface?
+                Models.MikrotikInterface?
                     savedBridge =
                         await context.Interfaces
                             .AsNoTracking()
@@ -242,9 +242,9 @@ namespace OpenTaragui.Api.Tests.Integration.MikrotikInterface
             string interfaceName =
                 $"existing-interface-{Guid.NewGuid():N}"[..30];
 
-            OpenTaragui.Api.Models.MikrotikInterface
+            Models.MikrotikInterface
                 existingInterface =
-                    new OpenTaragui.Api.Models.MikrotikInterface
+                    new Models.MikrotikInterface
                     {
                         RemoteId =
                             $"test-{Guid.NewGuid():N}",
@@ -335,7 +335,7 @@ namespace OpenTaragui.Api.Tests.Integration.MikrotikInterface
             string bridgeName =
                 $"bridge-disabled-{Guid.NewGuid():N}"[..30];
 
-            OpenTaragui.Api.Models.MikrotikInterface?
+            Models.MikrotikInterface?
                 createdBridge = null;
 
             try
@@ -352,7 +352,7 @@ namespace OpenTaragui.Api.Tests.Integration.MikrotikInterface
                     createdBridge.IsDisabled
                 );
 
-                OpenTaragui.Api.Models.MikrotikInterface?
+                Models.MikrotikInterface?
                     savedBridge =
                         await context.Interfaces
                             .AsNoTracking()

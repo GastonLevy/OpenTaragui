@@ -3,12 +3,12 @@ using System.Net.Http.Json;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using OpenTaragui.Api.Data;
-using OpenTaragui.Api.DTOs.Bridge;
+using OpenTaragui.Api.DTOs.MikrotikInterface.Bridge;
 using OpenTaragui.Api.Models;
 using OpenTaragui.Api.Services.Mikro;
 using OpenTaragui.Api.Tests.Infrastructure;
 
-namespace OpenTaragui.Api.Tests.Integration.Bridge
+namespace OpenTaragui.Api.Tests.Integration.MikrotikInterface.Bridge
 {
     public class BridgeControllerTests
         : IClassFixture<OpenTaraguiWebApplicationFactory>
@@ -96,7 +96,7 @@ namespace OpenTaragui.Api.Tests.Integration.Bridge
                     responseBody.Name
                 );
 
-                OpenTaragui.Api.Models.MikrotikInterface?
+                Models.MikrotikInterface?
                     savedBridge =
                         await context.Interfaces
                             .AsNoTracking()
